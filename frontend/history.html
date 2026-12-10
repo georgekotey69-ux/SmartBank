@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transaction History | SmartBank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="app">
+ 
+<div class="app-layout">
+ 
+  <aside class="sidebar">
+    <div class="side-top">
+      <a class="logo" href="dashboard.html" aria-label="SmartBank dashboard">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 3 10v3h26v-3z"/><path d="M6 15h4v10H6zm8 0h4v10h-4zm8 0h4v10h-4zM3 27h26v3H3z"/></svg>
+        <span>SmartBank</span>
+      </a>
+      <input type="checkbox" id="side-toggle" class="side-toggle" aria-label="Toggle menu">
+      <label for="side-toggle" class="side-burger" aria-hidden="true"><i></i><i></i><i></i></label>
+    </div>
+ 
+    <nav class="side-nav" aria-label="Dashboard">
+      <a href="dashboard.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></svg>
+        Dashboard
+      </a>
+      <a href="deposit.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>
+        Deposit
+      </a>
+      <a href="withdraw.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></svg>
+        Withdraw
+      </a>
+      <a href="transfer.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg>
+        Transfer
+      </a>
+      <a href="history.html" class="active" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Transaction History
+      </a>
+      <a href="profile.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        Profile
+      </a>
+      <a href="/logout?t={{csrf}}" class="side-logout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg>
+        Logout
+      </a>
+    </nav>
+  </aside>
+ 
+  <main class="app-main">
+    <a class="back-link" href="dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Back to Dashboard</a>
+ 
+    <section class="welcome">
+      <h1>Transaction History</h1>
+      <p>Every deposit, withdrawal and transfer on your account.</p>
+    </section>
+ 
+    <section>
+      <div class="toolbar">
+        <div class="field">
+          <label for="search">Search</label>
+          <input id="search" type="search" placeholder="Search by reference, date or type">
+        </div>
+        <div class="field">
+          <label for="filter">Type</label>
+          <select id="filter">
+            <option value="all">All types</option>
+            <option value="deposit">Deposits</option>
+            <option value="withdrawal">Withdrawals</option>
+            <option value="transfer">Transfers</option>
+          </select>
+        </div>
+      </div>
+ 
+      <div class="table-wrap" id="table-wrap">
+        <table class="tx-table">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Reference</th>
+              <th scope="col">Type</th>
+              <th scope="col" class="num">Amount</th>
+              <th scope="col" class="num">Balance after</th>
+            </tr>
+          </thead>
+          <tbody id="tx-body">
+            {{html_rows}}
+          </tbody>
+        </table>
+      </div>
+ 
+      <div class="empty" id="empty" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>No transactions found</h3>
+        <p>Nothing matches your search. Try a different word or choose All types.</p>
+      </div>
+    </section>
+  </main>
+</div>
+ 
+<script>
+(function () {
+  var q = document.getElementById('search');
+  var t = document.getElementById('filter');
+  var rows = document.querySelectorAll('#tx-body tr');
+  var wrap = document.getElementById('table-wrap');
+  var empty = document.getElementById('empty');
+ 
+  function run() {
+    var s = q.value.trim().toLowerCase(), n = 0;
+    rows.forEach(function (r) {
+      var ok = (t.value === 'all' || r.dataset.type === t.value) && r.textContent.toLowerCase().indexOf(s) !== -1;
+      r.hidden = !ok;
+      if (ok) n++;
+    });
+    wrap.hidden = n === 0;
+    empty.hidden = n !== 0;
+  }
+  q.addEventListener('input', run);
+  t.addEventListener('change', run);
+  run();
+})();
+</script>
+ 
+</body>
+</html>

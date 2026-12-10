@@ -1,0 +1,19 @@
+# Compiled programs
+*.exe
+*.o
+*.obj
+
+# Temporary files
+*.tmp
+*.log
+
+# Private configuration
+.env
+.env.*
+config.ini
+secrets.ini
+
+# IDE and operating system files
+.vscode/
+.DS_Store
+Thumbs.db

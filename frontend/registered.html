@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account created | SmartBank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth">
+ 
+<main class="auth-page">
+  <div class="doc-card center">
+    <a class="logo" href="index.html" aria-label="SmartBank home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 3 10v3h26v-3z"/><path d="M6 15h4v10H6zm8 0h4v10h-4zm8 0h4v10h-4zM3 27h26v3H3z"/></svg>
+      <span>SmartBank</span>
+    </a>
+    <span class="err-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+    
+    <p class="err-code" id="err-code">{{account_number}}</p>
+    <h1 id="err-title">Your account is ready</h1>
+    <p class="err-text" id="err-text">This is your account number. You need it to log in, so write it down and keep it safe..</p>
+    <div class="doc-actions">
+      <a href="login.html" class="btn"></a>Log in</a>
+      <a href="index.html" class="btn btn-outline">Go Home</a>
+    </div>
+    <p class="hint">Keep this number private. SmartBank will never ask you for your password.</p>
+  </div>
+</main>
+ 
+</body>
+</html>

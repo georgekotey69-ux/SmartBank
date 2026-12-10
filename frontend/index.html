@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartBank | Deposit, withdraw and transfer online</title>
+<meta name="description" content="Open a SmartBank account to deposit, withdraw, transfer and review your transaction history.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+ 
+<!-- Intro splash -->
+<div class="splash" aria-hidden="true">
+  <div class="half top-half"></div>
+  <div class="half bottom-half"></div>
+  <div class="type"><span>Welcome to SmartBank</span></div>
+</div>
+ 
+<div class="site">
+ 
+<header class="header">
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="SmartBank, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 3 10v3h26v-3z"/><path d="M6 15h4v10H6zm8 0h4v10h-4zm8 0h4v10h-4zM3 27h26v3H3z"/></svg>
+      <span>SmartBank</span>
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
+    <label for="nav-toggle" class="burger" aria-hidden="true"><i></i><i></i><i></i></label>
+    <nav class="nav">
+      <a href="#top" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="login.html" class="btn btn-small nav-login">Login</a>
+    </nav>
+  </div>
+</header>
+ 
+<main>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <h1>Deposit, withdraw and transfer in a few taps.</h1>
+        <p>Open an account, move money between accounts, and check every transaction in your history from one dashboard.</p>
+        <a href="register.html" class="btn">Get Started <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="hero-art">
+        <!-- 4 stacked images. Top one fades out first, then the next, and so on. -->
+        <div class="stack stack-phone">
+          <img src="images/phone-1.png" alt="SmartBank app showing the total balance and quick actions">
+          <img src="images/phone-2.png" alt="SmartBank app deposit screen">
+          <img src="images/phone-3.png" alt="SmartBank app transfer screen">
+          <img src="images/phone-4.png" alt="SmartBank app transaction history">
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="features">
+    <div class="wrap features-in">
+      <div class="feature">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/></svg></span>
+        <div><h3>Secure sign in</h3><p>Your account is protected by your own credentials.</p></div>
+      </div>
+      <div class="feature">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></span>
+        <div><h3>Quick transfers</h3><p>Send money to another account in a few steps.</p></div>
+      </div>
+      <div class="feature">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 10h14M5 15h9M5 20h6"/></svg></span>
+        <div><h3>Clear history</h3><p>Every deposit, withdrawal and transfer is listed.</p></div>
+      </div>
+      <div class="feature">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span>
+        <div><h3>Any device</h3><p>Use SmartBank on your phone, tablet or computer.</p></div>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="about" id="about">
+    <div class="wrap about-in">
+      <div class="stack stack-office">
+        <img src="images/office-2.jpg" alt="SmartBank head office building">
+        <img src="images/office-3.jpg" alt="SmartBank office interior">
+        
+      </div>
+      <div class="about-copy">
+        <h2>More than a bank, we're your financial partner.</h2>
+        <p>At SmartBank we believe banking should be simple, secure and built around you. Our platform gives you the tools to manage your money, make transactions and plan for a better tomorrow.</p>
+        <a href="register.html" class="btn btn-outline">Create an account</a>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="services" id="services">
+    <div class="wrap">
+      <h2>What you can do with SmartBank</h2>
+      <p class="lead">Four tools cover everyday banking. Each one is available from your dashboard once you log in.</p>
+      <div class="service-grid">
+        <article class="service">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>
+          <h3>Deposits</h3>
+          <p>Add money to your account and see your new balance straight away.</p>
+        </article>
+        <article class="service">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></svg>
+          <h3>Withdrawals</h3>
+          <p>Take money out of your account. SmartBank checks your balance first.</p>
+        </article>
+        <article class="service">
+          <svg viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg>
+          <h3>Transfers</h3>
+          <p>Send money to another SmartBank account by entering their details.</p>
+        </article>
+        <article class="service">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <h3>Transaction history</h3>
+          <p>Review the date, type and amount of everything you have done.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+ 
+<footer class="footer" id="contact">
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <a class="logo" href="#top" aria-label="SmartBank, back to top">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 3 10v3h26v-3z"/><path d="M6 15h4v10H6zm8 0h4v10h-4zm8 0h4v10h-4zM3 27h26v3H3z"/></svg>
+        <span>SmartBank</span>
+      </a>
+      <p>Safe Banking. A Brighter Future.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <address class="contact-details">
+      <h3>Contact us</h3>
+      <!-- Replace these placeholders with real details -->
+      <a href="mailto:hello@smartbank.example">hello@smartbank.example</a>
+      <a href="tel:+233000000000">+233 00 000 0000</a>
+      <span>1 Example Street, Accra, Ghana</span>
+      <span>Mon to Fri, 8am to 5pm</span>
+    </address>
+  </div>
+  <div class="wrap footer-bottom">
+    <small>&copy; 2025 SmartBank. All rights reserved.</small>
+    <div class="social">
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+      <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r=".6"/></svg></a>
+      <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M5 9v10M5 5v.5M10 19V9m0 4a4 4 0 0 1 8 0v6"/></svg></a>
+    </div>
+  </div>
+</footer>
+ 
+</div>
+</body>
+</html>

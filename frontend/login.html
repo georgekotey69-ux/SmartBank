@@ -1,0 +1,77 @@
+
+Login · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login | SmartBank</title>
+<meta name="description" content="Log in to your SmartBank account.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth">
+ 
+<main class="auth-page">
+  <div class="auth-card">
+ 
+    <aside class="auth-side">
+      <a class="logo" href="index.html" aria-label="SmartBank, back to home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 3 10v3h26v-3z"/><path d="M6 15h4v10H6zm8 0h4v10h-4zm8 0h4v10h-4zM3 27h26v3H3z"/></svg>
+        <span>SmartBank</span>
+      </a>
+      <div class="auth-side-copy">
+        <h2>Welcome Back</h2>
+        <p>Log in to your account to continue</p>
+        <ul class="auth-points">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/><path d="m9 14 2 2 4-4"/></svg>Manage your balance</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m-4 4 4-4 4 4M5 14v6h14v-6"/></svg>Make quick transactions</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Access your history</li>
+        </ul>
+      </div>
+      <svg class="auth-wave" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70c60-40 120-40 200 0s140 40 200 0v70H0z" fill="rgba(255,255,255,.07)" stroke="none"/>
+        <path d="M0 105c70-35 130-35 200 0s130 35 200 0v35H0z" fill="rgba(255,255,255,.08)" stroke="none"/>
+      </svg>
+    </aside>
+ 
+    <section class="auth-main">
+      <a class="back-link" href="index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+        Back to Home
+      </a>
+ 
+      <h1>Login</h1>
+      <p class="auth-sub">Enter your details to access your account</p>
+ 
+      <!-- C program: /login (checks account number and password, then opens dashboard.html) -->
+      <form class="auth-form" action="/login" method="post">
+        <div class="field">
+          <label for="account">Account Number</label>
+          <input id="account" name="account" type="text" inputmode="numeric" autocomplete="username" placeholder="e.g. 1234567890" pattern="[0-9]{10}" maxlength="10" title="Enter your 10 digit account number" required>
+        </div>
+ 
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="8" title="Your password has at least 8 characters" required>
+            <button type="button" class="eye" aria-label="Show password" aria-pressed="false"
+              onclick="var i=document.getElementById('password'),s=i.type==='password';i.type=s?'text':'password';this.setAttribute('aria-pressed',s);this.setAttribute('aria-label',s?'Hide password':'Show password')">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M4 4l16 16"/></svg>
+            </button>
+          </div>
+        </div>
+ 
+        <button type="submit" class="btn btn-block">Login</button>
+      </form>
+ 
+      <p class="auth-alt">Don't have an account? <a href="register.html">Register</a></p>
+    </section>
+ 
+  </div>
+</main>
+ 
+</body>
+</html>

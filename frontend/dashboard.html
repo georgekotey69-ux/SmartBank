@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | SmartBank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="app">
+ 
+<div class="app-layout">
+ 
+  <!-- 1. Sidebar navigation -->
+  <aside class="sidebar">
+    <div class="side-top">
+      <a class="logo" href="dashboard.html" aria-label="SmartBank dashboard">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 3 10v3h26v-3z"/><path d="M6 15h4v10H6zm8 0h4v10h-4zm8 0h4v10h-4zM3 27h26v3H3z"/></svg>
+        <span>SmartBank</span>
+      </a>
+      <input type="checkbox" id="side-toggle" class="side-toggle" aria-label="Toggle menu">
+      <label for="side-toggle" class="side-burger" aria-hidden="true"><i></i><i></i><i></i></label>
+    </div>
+ 
+    <nav class="side-nav" aria-label="Dashboard">
+      <a href="dashboard.html" class="active" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></svg>
+        Dashboard
+      </a>
+      <a href="deposit.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>
+        Deposit
+      </a>
+      <a href="withdraw.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></svg>
+        Withdraw
+      </a>
+      <a href="transfer.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg>
+        Transfer
+      </a>
+      <a href="history.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Transaction History
+      </a>
+      <a href="profile.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        Profile
+      </a>
+      <a href="/logout?t={{csrf}}" class="side-logout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg>
+        Logout
+      </a>
+    </nav>
+  </aside>
+ 
+  <main class="app-main">
+ 
+    <!-- 2. Welcome and account balance -->
+    <section class="welcome">
+      <h1>Welcome back, <span id="user-name">{{name}}</span></h1>
+      <p>Here is a summary of your account.</p>
+    </section>
+ 
+    <section class="balance-card" aria-label="Account balance">
+      <div class="balance-main">
+        <span class="balance-label">Available balance</span>
+        <strong class="balance-amount" id="balance" data-balance="{{balance_raw}}">${{balance}}</strong>
+      </div>
+      <dl class="balance-meta">
+        <div>
+          <dt>Account holder</dt>
+          <dd id="holder-name">{{name}}</dd>
+        </div>
+        <div>
+          <dt>Account number</dt>
+          <dd id="account-number">{{account_number}}</dd>
+        </div>
+      </dl>
+      <svg class="balance-wave" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70c60-40 120-40 200 0s140 40 200 0v70H0z" fill="rgba(255,255,255,.06)" stroke="none"/>
+        <path d="M0 105c70-35 130-35 200 0s130 35 200 0v35H0z" fill="rgba(255,255,255,.07)" stroke="none"/>
+      </svg>
+    </section>
+ 
+    <!-- 3. Quick-action cards -->
+    <section aria-labelledby="actions-title">
+      <h2 class="app-h2" id="actions-title">Quick actions</h2>
+      <div class="action-grid">
+        <a class="action-card" href="deposit.html">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></span>
+          <h3>Deposit</h3>
+          <p>Add money to your account</p>
+        </a>
+        <a class="action-card" href="withdraw.html">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></svg></span>
+          <h3>Withdraw</h3>
+          <p>Take money out of your account</p>
+        </a>
+        <a class="action-card" href="transfer.html">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg></span>
+          <h3>Transfer</h3>
+          <p>Send money to another account</p>
+        </a>
+        <a class="action-card" href="history.html">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3>Transaction History</h3>
+          <p>Review your past activity</p>
+        </a>
+      </div>
+    </section>
+ 
+    <!-- 4. Recent transactions (sample data for now) -->
+    <section aria-labelledby="recent-title">
+      <div class="table-head">
+        <h2 class="app-h2" id="recent-title">Recent transactions</h2>
+        <a class="view-all" href="history.html">View all</a>
+      </div>
+      <div class="table-wrap">
+        <table class="tx-table">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Type</th>
+              <th scope="col" class="num">Amount</th>
+              <th scope="col" class="num">Balance after</th>
+            </tr>
+
+          </thead>
+          <tbody id="tx-body">
+            {{html_rows}}
+          </tbody>
+        </table>
+      </div>
+    </section>
+ 
+  </main>
+</div>
+ 
+</body>
+</html>

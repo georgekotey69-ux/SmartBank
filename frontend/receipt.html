@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt | SmartBank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth">
+ 
+<main class="auth-page">
+  <div class="doc-card">
+    <a class="logo" href="dashboard.html" aria-label="SmartBank dashboard">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 3 10v3h26v-3z"/><path d="M6 15h4v10H6zm8 0h4v10h-4zm8 0h4v10h-4zM3 27h26v3H3z"/></svg>
+      <span>SmartBank</span>
+    </a>
+ 
+    <div class="status ok">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></svg>
+      <div>
+        <h1>Payment status</h1>
+        <p>The transaction has been completed successfully.</p>
+      </div>
+    </div>
+ 
+    <section aria-labelledby="receipt-title">
+      <h2 class="app-h2" id="receipt-title">Receipt</h2>
+      <!-- C: fill these values from the transaction. For a deposit or withdrawal, remove the From and To rows. -->
+      <dl class="receipt-list">
+          <div><dt>Reference</dt><dd id="receipt-ref">{{ref}}</dd></div>
+          <div><dt>Type</dt><dd id="receipt-type">{{type}}</dd></div>
+          <div><dt>Amount</dt><dd id="receipt-amount">${{amount_text}}</dd></div>
+          <div><dt>Date and time</dt><dd id="receipt-date">{{date}}</dd></div>
+          {{html_parties}}
+          
+      </dl>
+    </section>
+ 
+    <div class="doc-actions no-print">
+      <a href="dashboard.html" class="btn">Back to Dashboard</a>
+      <a href="history.html" class="btn btn-outline">Transaction History</a>
+    </div>
+    <p class="hint no-print">To keep a copy, use your browser's Print option and choose Save as PDF.</p>
+  </div>
+</main>
+ 
+</body>
+</html>
